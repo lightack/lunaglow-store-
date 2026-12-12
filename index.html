@@ -233,7 +233,13 @@
     <section id="admin-tab-inventory" class="space-y-4">
       <div class="bg-[#F3EDE0]/70 border border-[#E6DEC8] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#756B5E]">
         <span>💡 <strong>Quick Tip:</strong> Edit <em>Stock</em>, <em>Meesho Cost</em>, or <em>Selling Price</em> directly below — changes save &amp; update the live storefront immediately.</span>
-        <input id="admin-inv-search" type="text" placeholder="Filter inventory..." class="px-3 py-1.5 bg-white border border-[#E6DEC8] rounded-lg text-xs text-[#2A241E] focus:outline-none focus:border-[#C49A45]" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggle-show-stock-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors bg-white border-[#E6DEC8] text-[#756B5E] hover:bg-[#FAF7F0]">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span>Show Stock: OFF</span>
+          </button>
+          <input id="admin-inv-search" type="text" placeholder="Filter inventory..." class="px-3 py-1.5 bg-white border border-[#E6DEC8] rounded-lg text-xs text-[#2A241E] focus:outline-none focus:border-[#C49A45]" />
+        </div>
       </div>
 
       <div id="admin-inventory-list" class="space-y-3">
@@ -632,45 +638,161 @@
     </div>
   </div>
 
-  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
-  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#FAF7F0] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#E6DEC8] overflow-hidden grid grid-cols-1 sm:grid-cols-2">
-      <div class="bg-[#F3EDE0] flex flex-col">
-        <div class="relative aspect-square flex-1 overflow-hidden">
-          <img id="pd-img" src="" alt="" class="w-full h-full object-cover" />
-          <button id="pd-prev-img" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#2A241E]">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          </button>
-          <button id="pd-next-img" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#2A241E]">
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <div id="pd-thumbs" class="hidden flex items-center gap-2 p-2.5 bg-[#FAF7F0] border-t border-[#E6DEC8] overflow-x-auto scrollbar-hide">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-      <div class="p-6 flex flex-col justify-between space-y-4">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <span id="pd-category" class="text-[11px] uppercase tracking-wider font-semibold text-[#9D7628]"></span>
-            <button id="close-pd-btn" type="button" class="p-1 rounded-full hover:bg-[#F3EDE0]">
-              <i data-lucide="x" class="w-4 h-4"></i>
+  <!-- ==================== MEESHO-STYLE PRODUCT DETAIL PAGE ==================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-[#FAF7F0] overflow-y-auto">
+    <!-- Sticky Top Nav -->
+    <div class="sticky top-0 z-30 bg-[#FAF7F0]/95 backdrop-blur-md border-b border-[#E6DEC8] px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <button id="close-pd-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6DEC8] hover:bg-[#F3EDE0] text-xs font-semibold text-[#2A241E] transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back</span>
+      </button>
+      <span id="pd-top-title" class="font-serif-brand text-base sm:text-lg font-semibold text-[#2A241E] truncate">lunaglow._store</span>
+      <button id="pd-open-cart-btn" type="button" class="relative p-2 rounded-full bg-white border border-[#E6DEC8] hover:bg-[#F3EDE0] transition-colors" aria-label="Open Bag">
+        <i data-lucide="shopping-bag" class="w-4 h-4 text-[#2A241E]"></i>
+        <span id="pd-cart-count" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C49A45] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+      </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6 pb-16">
+      <!-- Top Product Showcase -->
+      <div class="bg-white rounded-2xl border border-[#E6DEC8] overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-2">
+        <!-- Gallery -->
+        <div class="bg-[#F3EDE0] flex flex-col">
+          <div class="relative aspect-square overflow-hidden">
+            <img id="pd-img" src="" alt="" class="w-full h-full object-cover" />
+            <span id="pd-discount-badge" class="hidden absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs"></span>
+            <button id="pd-prev-img" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-[#2A241E]">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="pd-next-img" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-[#2A241E]">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
-          <h2 id="pd-name" class="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2A241E] mt-1"></h2>
-          <div class="flex items-baseline gap-2.5 mt-2">
-            <span id="pd-price" class="text-xl font-bold text-[#2A241E]"></span>
-            <span id="pd-mrp" class="text-sm text-[#756B5E] line-through"></span>
+          <div id="pd-thumbs" class="hidden flex items-center gap-2 p-2.5 bg-[#FAF7F0] border-t border-[#E6DEC8] overflow-x-auto scrollbar-hide">
+            <!-- Populated by JS -->
           </div>
-          <p id="pd-stock-badge" class="inline-block text-xs font-medium mt-2 px-2.5 py-0.5 rounded-full"></p>
-          <p id="pd-desc" class="text-xs sm:text-sm text-[#756B5E] mt-3 leading-relaxed"></p>
         </div>
-        <div class="pt-3 border-t border-[#E6DEC8]">
-          <button id="pd-add-btn" type="button" class="w-full gold-gradient text-white py-3 rounded-full text-sm font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
-            Add to Bag
-          </button>
+
+        <!-- Product Info & Actions -->
+        <div class="p-4 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="pd-category" class="text-[11px] uppercase tracking-wider font-semibold text-[#9D7628]"></span>
+              <a href="#pd-reviews-section" id="pd-rating-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors">
+                <span id="pd-rating-val">4.8</span>
+                <span>★</span>
+                <span id="pd-rating-count" class="text-[10px] font-normal opacity-90 ml-0.5">(0)</span>
+              </a>
+            </div>
+
+            <h2 id="pd-name" class="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2A241E] leading-snug"></h2>
+
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <span id="pd-price" class="text-2xl font-bold text-[#2A241E]"></span>
+              <span id="pd-mrp" class="text-sm text-[#756B5E] line-through"></span>
+              <span id="pd-off-text" class="hidden text-xs font-bold text-emerald-700"></span>
+            </div>
+
+            <p id="pd-stock-badge" class="hidden inline-block text-xs font-medium px-2.5 py-0.5 rounded-full"></p>
+
+            <!-- Meesho-style Trust Strip -->
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="bg-[#FAF7F0] border border-[#E6DEC8]/80 rounded-xl p-2 text-center">
+                <span class="block text-[11px] font-semibold text-[#2A241E]">Free Delivery</span>
+                <span class="block text-[10px] text-[#756B5E]">Above ₹499</span>
+              </div>
+              <div class="bg-[#FAF7F0] border border-[#E6DEC8]/80 rounded-xl p-2 text-center">
+                <span class="block text-[11px] font-semibold text-[#2A241E]">Cash on Delivery</span>
+                <span class="block text-[10px] text-[#756B5E]">Pay at doorstep</span>
+              </div>
+              <div class="bg-[#FAF7F0] border border-[#E6DEC8]/80 rounded-xl p-2 text-center">
+                <span class="block text-[11px] font-semibold text-[#2A241E]">Quality Checked</span>
+                <span class="block text-[10px] text-[#756B5E]">Handpicked</span>
+              </div>
+            </div>
+
+            <!-- Collapsible Product Details -->
+            <div id="pd-desc-wrap" class="pt-3 border-t border-[#E6DEC8]/70">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-[#756B5E]">Product Details</span>
+                <button id="pd-toggle-desc-btn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-[#9D7628] hover:text-[#7A5A1A] transition-colors">
+                  <span>Show more</span>
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <p id="pd-desc" class="hidden text-xs sm:text-sm text-[#756B5E] mt-2 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-[#E6DEC8]">
+            <button id="pd-add-btn" type="button" class="w-full border border-[#C49A45] text-[#9D7628] hover:bg-[#FAF7F0] py-3 rounded-full text-xs sm:text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              Add to Bag
+            </button>
+            <button id="pd-buy-now-btn" type="button" class="w-full gold-gradient text-white py-3 rounded-full text-xs sm:text-sm font-semibold shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              Buy Now (COD)
+            </button>
+          </div>
         </div>
       </div>
+
+      <!-- Customer Ratings & Reviews Section -->
+      <section id="pd-reviews-section" class="bg-white rounded-2xl border border-[#E6DEC8] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif-brand text-xl sm:text-2xl font-semibold text-[#2A241E]">Customer Ratings &amp; Reviews</h3>
+            <p class="text-xs text-[#756B5E] mt-0.5">Verified buyer feedback &amp; product ratings</p>
+          </div>
+          <button id="pd-write-review-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C49A45] text-[#9D7628] hover:bg-[#FAF7F0] text-xs font-semibold transition-colors">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            <span>Write a Review</span>
+          </button>
+        </div>
+
+        <!-- Rating Summary -->
+        <div id="pd-rating-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-[#FAF7F0] border border-[#E6DEC8]/80 rounded-xl p-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Write a Review Form (collapsible) -->
+        <form id="pd-review-form" class="hidden bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#2A241E]">Rate this product</span>
+            <div id="pd-review-stars" class="flex items-center gap-1">
+              <button type="button" data-star="1" class="pd-star-btn text-xl leading-none text-[#C49A45]">★</button>
+              <button type="button" data-star="2" class="pd-star-btn text-xl leading-none text-[#C49A45]">★</button>
+              <button type="button" data-star="3" class="pd-star-btn text-xl leading-none text-[#C49A45]">★</button>
+              <button type="button" data-star="4" class="pd-star-btn text-xl leading-none text-[#C49A45]">★</button>
+              <button type="button" data-star="5" class="pd-star-btn text-xl leading-none text-[#C49A45]">★</button>
+            </div>
+          </div>
+          <input id="pd-review-name" type="text" required placeholder="Your Name (e.g. Ananya S.)" class="w-full px-3.5 py-2 bg-white border border-[#E6DEC8] rounded-lg text-xs text-[#2A241E] focus:outline-none focus:border-[#C49A45]" />
+          <textarea id="pd-review-comment" rows="2" required placeholder="Share how the quality, shine, and finish looked..." class="w-full px-3.5 py-2 bg-white border border-[#E6DEC8] rounded-lg text-xs text-[#2A241E] focus:outline-none focus:border-[#C49A45]"></textarea>
+          <div class="flex justify-end gap-2">
+            <button id="pd-cancel-review-btn" type="button" class="px-4 py-1.5 rounded-full border border-[#E6DEC8] bg-white text-xs font-medium text-[#756B5E]">Cancel</button>
+            <button type="submit" class="px-5 py-1.5 rounded-full gold-gradient text-white text-xs font-semibold shadow-xs">Submit Review</button>
+          </div>
+        </form>
+
+        <!-- Reviews List -->
+        <div id="pd-reviews-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Scroll Down: More Products Like This (Meesho-style) -->
+      <section id="pd-more-products-section" class="space-y-3 pt-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif-brand text-xl sm:text-2xl font-semibold text-[#2A241E]">More Products Like This</h3>
+            <p class="text-xs text-[#756B5E]">Keep scrolling to explore similar &amp; trending pieces</p>
+          </div>
+          <button id="pd-back-all-btn" type="button" class="text-xs font-semibold text-[#9D7628] hover:underline">View All</button>
+        </div>
+        <div id="pd-more-products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
     </div>
   </div>
 
@@ -811,7 +933,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'lunaglow_store_v6';
+    const STORAGE_KEY = 'lunaglow_store_v8';
 
     const INDIA_LOCATIONS = {
       "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati", "Rajahmundry", "Kakinada", "Anantapur", "Kadapa"],
@@ -859,6 +981,7 @@
         freeShipThreshold: 499,
         shipFee: 49,
         announcement: 'Free Shipping across India on orders above ₹499 ✨ | Cash on Delivery Available',
+        showStock: false,
         sheetSyncUrl: 'https://script.google.com/macros/s/AKfycbz-ltU9yl6oJjV6Klp34HlxYkrmCeGOP8iezARO5tD0ghlkLBVEy3PBS7ERqsOjR3W-/exec'
       },
       products: [
@@ -947,6 +1070,27 @@
           description: 'Edgy double-layered silver-toned chain necklace featuring a sculpted snake pendant and adjustable lobster clasp.'
         }
       ],
+      reviews: {
+        p1: [
+          { name: 'Riya M.', rating: 5, date: '2026-12-08', comment: 'Looks super dainty and premium! Got so many compliments at college.' },
+          { name: 'Sneha K.', rating: 5, date: '2026-12-05', comment: 'Exact same as shown in photos, lightweight and shines nicely.' }
+        ],
+        p2: [
+          { name: 'Ananya P.', rating: 5, date: '2026-12-07', comment: 'Pearl finish is very classy for office and brunch.' }
+        ],
+        p3: [
+          { name: 'Meera S.', rating: 4, date: '2026-12-06', comment: 'Cute star charms and fits comfortably on slim wrists.' }
+        ],
+        p4: [
+          { name: 'Kavya R.', rating: 5, date: '2026-12-09', comment: 'Love wearing all three stacked together. Worth the price!' }
+        ],
+        p5: [
+          { name: 'Pooja V.', rating: 5, date: '2026-12-04', comment: 'Super lightweight jhumkas, wore them all evening without any ear pain.' }
+        ],
+        p6: [
+          { name: 'Zoya A.', rating: 5, date: '2026-12-10', comment: 'Trendy layered look! Silver finish looks really clean.' }
+        ]
+      },
       orders: [
         {
           id: 'LG-1041',
@@ -1008,6 +1152,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           state.data = JSON.parse(raw);
+          if (!state.data.reviews) state.data.reviews = JSON.parse(JSON.stringify(DEFAULT_DATA.reviews));
           return;
         }
       } catch (e) {}
@@ -1066,6 +1211,19 @@
       document.getElementById('set-announcement').value = s.announcement;
       const sheetInput = document.getElementById('set-sheet-url');
       if (sheetInput) sheetInput.value = s.sheetSyncUrl || '';
+      updateShowStockToggleUI();
+    }
+
+    function updateShowStockToggleUI() {
+      const btn = document.getElementById('toggle-show-stock-btn');
+      if (!btn) return;
+      const on = Boolean(state.data.settings && state.data.settings.showStock);
+      btn.className = on
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors bg-white border-[#E6DEC8] text-[#756B5E] hover:bg-[#FAF7F0]';
+      btn.innerHTML = on
+        ? '<i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Show Stock: ON</span>'
+        : '<i data-lucide="eye-off" class="w-3.5 h-3.5"></i><span>Show Stock: OFF</span>';
     }
 
     function openOwnerPinModal() {
@@ -1240,10 +1398,13 @@
       } else {
         empty.classList.add('hidden');
         grid.innerHTML = items.map(p => {
+          const showStock = Boolean(state.data.settings && state.data.settings.showStock);
           const out = p.stock <= 0;
-          const low = p.stock > 0 && p.stock <= 5;
+          const low = showStock && p.stock > 0 && p.stock <= 5;
           const inCart = state.cart.find(c => c.id === p.id)?.qty || 0;
           const maxReached = inCart >= p.stock;
+          const stats = getProductRatingStats(p.id);
+          const offPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
 
           return `
             <div class="group bg-white rounded-2xl border border-[#E6DEC8] overflow-hidden flex flex-col hover:shadow-md transition-all">
@@ -1251,6 +1412,7 @@
                 <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${out ? 'opacity-60 grayscale' : ''}" />
                 ${out ? `<span class="absolute top-2.5 left-2.5 bg-[#2A241E]/85 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">Sold Out</span>` : ''}
                 ${low ? `<span class="absolute top-2.5 left-2.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-semibold px-2.5 py-1 rounded-full">Only ${p.stock} left</span>` : ''}
+                ${stats.count > 0 ? `<span class="absolute bottom-2 left-2 bg-emerald-600/95 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">${stats.avg} ★ (${stats.count})</span>` : ''}
               </div>
               <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
                 <div class="cursor-pointer product-open-trigger" data-id="${p.id}">
@@ -1258,9 +1420,10 @@
                   <h3 class="font-serif-brand text-lg sm:text-xl font-semibold text-[#2A241E] leading-snug mt-0.5 line-clamp-2">${p.name}</h3>
                 </div>
                 <div>
-                  <div class="flex items-baseline gap-2 mb-3">
+                  <div class="flex items-baseline gap-1.5 flex-wrap mb-3">
                     <span class="text-base font-bold text-[#2A241E]">₹${p.price}</span>
                     ${p.mrp > p.price ? `<span class="text-xs text-[#756B5E] line-through">₹${p.mrp}</span>` : ''}
+                    ${offPct > 0 ? `<span class="text-[10px] font-bold text-emerald-700">${offPct}% off</span>` : ''}
                   </div>
                   <button type="button" data-id="${p.id}" ${out || maxReached ? 'disabled' : ''} class="add-to-cart-btn w-full py-2 rounded-full text-xs font-medium transition-all ${out ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : maxReached ? 'bg-[#F3EDE0] text-[#756B5E] cursor-not-allowed' : 'gold-gradient text-white shadow-xs'}">
                     ${out ? 'Out of Stock' : maxReached ? `Max in Bag (${inCart})` : 'Add to Bag'}
@@ -1327,27 +1490,192 @@
       document.getElementById('pd-name').textContent = p.name;
       document.getElementById('pd-price').textContent = `₹${p.price}`;
       document.getElementById('pd-mrp').textContent = p.mrp > p.price ? `₹${p.mrp}` : '';
-      document.getElementById('pd-desc').textContent = p.description;
 
+      const offPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const discBadge = document.getElementById('pd-discount-badge');
+      const offText = document.getElementById('pd-off-text');
+      if (offPct > 0) {
+        discBadge.textContent = `${offPct}% OFF`;
+        discBadge.classList.remove('hidden');
+        offText.textContent = `${offPct}% off`;
+        offText.classList.remove('hidden');
+      } else {
+        discBadge.classList.add('hidden');
+        offText.classList.add('hidden');
+      }
+
+      const descEl = document.getElementById('pd-desc');
+      const descWrap = document.getElementById('pd-desc-wrap');
+      const toggleDescBtn = document.getElementById('pd-toggle-desc-btn');
+      const descText = (p.description || '').trim();
+      descEl.textContent = descText;
+      descEl.classList.add('hidden');
+      if (descWrap) descWrap.classList.toggle('hidden', !descText);
+      if (toggleDescBtn) {
+        toggleDescBtn.innerHTML = '<span>Show more</span><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>';
+      }
+
+      const showStock = Boolean(state.data.settings && state.data.settings.showStock);
       const stockEl = document.getElementById('pd-stock-badge');
       const addBtn = document.getElementById('pd-add-btn');
+      const buyBtn = document.getElementById('pd-buy-now-btn');
       if (p.stock <= 0) {
         stockEl.textContent = 'Out of Stock';
-        stockEl.className = 'inline-block text-xs font-medium mt-2 px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+        stockEl.className = 'inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
         addBtn.disabled = true;
         addBtn.textContent = 'Sold Out';
-      } else if (p.stock <= 5) {
+        if (buyBtn) buyBtn.disabled = true;
+      } else if (showStock && p.stock <= 5) {
         stockEl.textContent = `Hurry — only ${p.stock} left in stock`;
-        stockEl.className = 'inline-block text-xs font-medium mt-2 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        stockEl.className = 'inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
         addBtn.disabled = false;
         addBtn.textContent = 'Add to Bag';
-      } else {
+        if (buyBtn) buyBtn.disabled = false;
+      } else if (showStock) {
         stockEl.textContent = `In Stock (${p.stock} available)`;
-        stockEl.className = 'inline-block text-xs font-medium mt-2 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        stockEl.className = 'inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
         addBtn.disabled = false;
         addBtn.textContent = 'Add to Bag';
+        if (buyBtn) buyBtn.disabled = false;
+      } else {
+        stockEl.textContent = '';
+        stockEl.className = 'hidden';
+        addBtn.disabled = false;
+        addBtn.textContent = 'Add to Bag';
+        if (buyBtn) buyBtn.disabled = false;
       }
-      document.getElementById('product-detail-modal').classList.remove('hidden');
+
+      const pdCartCount = document.getElementById('pd-cart-count');
+      if (pdCartCount) pdCartCount.textContent = getCartTotals().count;
+      document.getElementById('pd-review-form').classList.add('hidden');
+      renderProductReviews(id);
+      renderMoreProducts(p);
+
+      const pdModal = document.getElementById('product-detail-modal');
+      pdModal.classList.remove('hidden');
+      pdModal.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    let selectedReviewStars = 5;
+    function getProductReviews(productId) {
+      if (!state.data.reviews) state.data.reviews = {};
+      return Array.isArray(state.data.reviews[productId]) ? state.data.reviews[productId] : [];
+    }
+
+    function getProductRatingStats(productId) {
+      const list = getProductReviews(productId);
+      const count = list.length;
+      if (!count) return { avg: '4.8', count: 0, counts: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } };
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      let sum = 0;
+      list.forEach(r => {
+        const star = Math.min(5, Math.max(1, parseInt(r.rating, 10) || 5));
+        counts[star] += 1;
+        sum += star;
+      });
+      return { avg: (sum / count).toFixed(1), count, counts };
+    }
+
+    function renderProductReviews(productId) {
+      const list = getProductReviews(productId);
+      const stats = getProductRatingStats(productId);
+      document.getElementById('pd-rating-val').textContent = stats.count ? stats.avg : 'New';
+      document.getElementById('pd-rating-count').textContent = stats.count ? `(${stats.count})` : '(Be first)';
+
+      const summaryEl = document.getElementById('pd-rating-summary');
+      summaryEl.innerHTML = `
+        <div class="text-center sm:border-r border-[#E6DEC8] sm:pr-4">
+          <div class="text-3xl font-bold text-[#2A241E]">${stats.count ? stats.avg : '—'} <span class="text-emerald-600">★</span></div>
+          <p class="text-xs text-[#756B5E] mt-1">${stats.count} ${stats.count === 1 ? 'Review' : 'Reviews'}</p>
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          ${[5, 4, 3, 2, 1].map(star => {
+            const pct = stats.count ? Math.round((stats.counts[star] / stats.count) * 100) : 0;
+            return `
+              <div class="flex items-center gap-2 text-xs">
+                <span class="w-6 font-semibold text-[#2A241E]">${star}★</span>
+                <div class="flex-1 h-2 bg-[#E6DEC8]/60 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full" style="width: ${pct}%"></div>
+                </div>
+                <span class="w-7 text-right text-[#756B5E]">${stats.counts[star]}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const listEl = document.getElementById('pd-reviews-list');
+      if (!list.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#756B5E] text-center py-4 bg-[#FAF7F0] rounded-xl border border-[#E6DEC8]/60">No reviews yet. Be the first to review this piece!</p>`;
+        return;
+      }
+      listEl.innerHTML = list.map(r => `
+        <div class="bg-[#FAF7F0]/70 border border-[#E6DEC8]/80 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">${r.rating} ★</span>
+              <span class="text-xs font-semibold text-[#2A241E]">${r.name}</span>
+            </div>
+            <span class="text-[10px] text-[#756B5E]">${r.date || ''}</span>
+          </div>
+          <p class="text-xs text-[#2A241E]/90 leading-relaxed">${r.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMoreProducts(currentProduct) {
+      const grid = document.getElementById('pd-more-products-grid');
+      if (!grid) return;
+      const others = state.data.products.filter(x => x.active && x.id !== currentProduct.id);
+      const sameCat = others.filter(x => x.category === currentProduct.category);
+      const diffCat = others.filter(x => x.category !== currentProduct.category);
+      const sorted = [...sameCat, ...diffCat];
+      const showStock = Boolean(state.data.settings && state.data.settings.showStock);
+
+      grid.innerHTML = sorted.map(p => {
+        const out = p.stock <= 0;
+        const low = showStock && p.stock > 0 && p.stock <= 5;
+        const stats = getProductRatingStats(p.id);
+        const offPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        return `
+          <div class="group bg-white rounded-2xl border border-[#E6DEC8] overflow-hidden flex flex-col hover:shadow-md transition-all">
+            <div class="relative aspect-square bg-[#F3EDE0] overflow-hidden cursor-pointer pd-more-open" data-id="${p.id}">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${out ? 'opacity-60 grayscale' : ''}" />
+              ${out ? `<span class="absolute top-2 left-2 bg-[#2A241E]/85 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">Sold Out</span>` : ''}
+              ${low ? `<span class="absolute top-2 left-2 bg-amber-100 text-amber-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Only ${p.stock} left</span>` : ''}
+              ${stats.count > 0 ? `<span class="absolute bottom-2 left-2 bg-emerald-600/95 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${stats.avg} ★ (${stats.count})</span>` : ''}
+            </div>
+            <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+              <div class="cursor-pointer pd-more-open" data-id="${p.id}">
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-[#9D7628]">${p.category}</span>
+                <h4 class="font-serif-brand text-base font-semibold text-[#2A241E] leading-snug mt-0.5 line-clamp-2">${p.name}</h4>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-1.5 flex-wrap mb-2">
+                  <span class="text-sm font-bold text-[#2A241E]">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-[11px] text-[#756B5E] line-through">₹${p.mrp}</span>` : ''}
+                  ${offPct > 0 ? `<span class="text-[10px] font-bold text-emerald-700">${offPct}% off</span>` : ''}
+                </div>
+                <button type="button" data-id="${p.id}" ${out ? 'disabled' : ''} class="pd-more-add w-full py-1.5 rounded-full text-[11px] font-medium ${out ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'gold-gradient text-white shadow-xs'}">
+                  ${out ? 'Out of Stock' : 'Add to Bag'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.pd-more-open').forEach(el => {
+        el.addEventListener('click', () => openProductModal(el.dataset.id));
+      });
+      grid.querySelectorAll('.pd-more-add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.id);
+          const pdCartCount = document.getElementById('pd-cart-count');
+          if (pdCartCount) pdCartCount.textContent = getCartTotals().count;
+        });
+      });
     }
 
     // ==================== CART & CHECKOUT ====================
@@ -1404,6 +1732,8 @@
     function renderCart() {
       const { subtotal, shipping, total, count } = getCartTotals();
       document.getElementById('cart-count-badge').textContent = count;
+      const pdCartEl = document.getElementById('pd-cart-count');
+      if (pdCartEl) pdCartEl.textContent = count;
 
       const shipBanner = document.getElementById('cart-shipping-banner');
       const thresh = state.data.settings.freeShipThreshold;
@@ -1541,6 +1871,7 @@
     }
 
     function renderAdmin() {
+      updateShowStockToggleUI();
       renderAdminKPIs();
       renderAdminInventory();
       renderAdminOrders();
@@ -1966,17 +2297,79 @@
         document.getElementById('order-success-modal').classList.add('hidden');
       });
 
-      // Product Detail Modal
+      // Meesho-Style Product Detail Page
       document.getElementById('close-pd-btn').addEventListener('click', () => {
         document.getElementById('product-detail-modal').classList.add('hidden');
+      });
+      document.getElementById('pd-back-all-btn').addEventListener('click', () => {
+        document.getElementById('product-detail-modal').classList.add('hidden');
+      });
+      document.getElementById('pd-open-cart-btn').addEventListener('click', () => {
+        document.getElementById('product-detail-modal').classList.add('hidden');
+        document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('pd-toggle-desc-btn').addEventListener('click', () => {
+        const descEl = document.getElementById('pd-desc');
+        const btn = document.getElementById('pd-toggle-desc-btn');
+        const isHidden = descEl.classList.toggle('hidden');
+        btn.innerHTML = isHidden
+          ? '<span>Show more</span><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>'
+          : '<span>Show less</span><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>';
+        lucide.createIcons();
       });
       document.getElementById('pd-prev-img').addEventListener('click', () => setPdGalleryIndex(pdGalleryIdx - 1));
       document.getElementById('pd-next-img').addEventListener('click', () => setPdGalleryIndex(pdGalleryIdx + 1));
       document.getElementById('pd-add-btn').addEventListener('click', () => {
         if (state.activeProductId) {
           addToCart(state.activeProductId);
-          document.getElementById('product-detail-modal').classList.add('hidden');
+          const pdCartEl = document.getElementById('pd-cart-count');
+          if (pdCartEl) pdCartEl.textContent = getCartTotals().count;
         }
+      });
+      document.getElementById('pd-buy-now-btn').addEventListener('click', () => {
+        if (state.activeProductId) {
+          addToCart(state.activeProductId);
+          document.getElementById('product-detail-modal').classList.add('hidden');
+          switchMode('checkout');
+        }
+      });
+      document.getElementById('pd-write-review-btn').addEventListener('click', () => {
+        document.getElementById('pd-review-form').classList.toggle('hidden');
+      });
+      document.getElementById('pd-cancel-review-btn').addEventListener('click', () => {
+        document.getElementById('pd-review-form').classList.add('hidden');
+      });
+      document.querySelectorAll('.pd-star-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedReviewStars = parseInt(btn.dataset.star, 10) || 5;
+          document.querySelectorAll('.pd-star-btn').forEach(sb => {
+            const val = parseInt(sb.dataset.star, 10);
+            sb.className = 'pd-star-btn text-xl leading-none ' + (val <= selectedReviewStars ? 'text-[#C49A45]' : 'text-[#E6DEC8]');
+          });
+        });
+      });
+      document.getElementById('pd-review-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!state.activeProductId) return;
+        const name = document.getElementById('pd-review-name').value.trim() || 'Verified Buyer';
+        const comment = document.getElementById('pd-review-comment').value.trim();
+        if (!comment) return;
+        if (!state.data.reviews) state.data.reviews = {};
+        if (!Array.isArray(state.data.reviews[state.activeProductId])) state.data.reviews[state.activeProductId] = [];
+        const today = new Date().toISOString().slice(0, 10);
+        state.data.reviews[state.activeProductId].unshift({
+          name,
+          rating: selectedReviewStars,
+          date: today,
+          comment
+        });
+        saveState();
+        document.getElementById('pd-review-name').value = '';
+        document.getElementById('pd-review-comment').value = '';
+        document.getElementById('pd-review-form').classList.add('hidden');
+        renderProductReviews(state.activeProductId);
+        renderStorefront();
+        showToast('Thank you! Your review has been posted.');
       });
 
       // Admin Tabs
@@ -2057,6 +2450,16 @@
         renderAdmin();
       });
 
+      // Toggle Show Stock on Storefront (Owner Panel)
+      document.getElementById('toggle-show-stock-btn').addEventListener('click', () => {
+        state.data.settings.showStock = !Boolean(state.data.settings.showStock);
+        saveState();
+        updateShowStockToggleUI();
+        renderStorefront();
+        lucide.createIcons();
+        showToast(state.data.settings.showStock ? 'Stock counts are now visible on store' : 'Stock counts hidden from store');
+      });
+
       // Settings Form
       document.getElementById('store-settings-form').addEventListener('submit', e => {
         e.preventDefault();
@@ -2066,6 +2469,7 @@
           freeShipThreshold: Math.max(0, parseInt(document.getElementById('set-free-ship').value, 10) || 0),
           shipFee: Math.max(0, parseInt(document.getElementById('set-ship-fee').value, 10) || 0),
           announcement: document.getElementById('set-announcement').value.trim(),
+          showStock: Boolean(state.data.settings.showStock),
           sheetSyncUrl: state.data.settings.sheetSyncUrl || ''
         };
         saveState();
