@@ -54,7 +54,7 @@
 
   <!-- Announcement Bar -->
   <div id="announcement-bar" class="bg-[#2A241E] text-[#FAF7F0] text-xs py-2 px-4 text-center tracking-wide">
-    <span id="announcement-text">Free Shipping across India on orders above ₹499 ✨ | COD & UPI Available</span>
+    <span id="announcement-text">Free Shipping across India on orders above ₹499 ✨ | Cash on Delivery Available</span>
   </div>
 
   <!-- Header -->
@@ -81,6 +81,11 @@
             <span id="admin-pending-badge" class="hidden bg-[#C49A45] text-white text-[10px] px-1.5 py-0.2 rounded-full font-semibold">0</span>
           </button>
         </div>
+
+        <button id="open-track-btn" type="button" class="px-3 py-2 rounded-full bg-[#F3EDE0] hover:bg-[#EAE1CE] border border-[#E6DEC8] text-xs font-medium text-[#2A241E] transition-colors flex items-center gap-1.5">
+          <i data-lucide="package-search" class="w-4 h-4 text-[#C49A45]"></i>
+          <span class="hidden sm:inline">Track Order</span>
+        </button>
 
         <button id="open-cart-btn" type="button" class="relative p-2.5 rounded-full bg-[#F3EDE0] hover:bg-[#EAE1CE] border border-[#E6DEC8] transition-colors" aria-label="Open Shopping Bag">
           <i data-lucide="shopping-bag" class="w-5 h-5 text-[#2A241E]"></i>
@@ -179,8 +184,8 @@
           <div class="w-10 h-10 rounded-full bg-[#FAF7F0] border border-[#E6DEC8] flex items-center justify-center mx-auto mb-3 text-[#C49A45]">
             <i data-lucide="wallet" class="w-5 h-5"></i>
           </div>
-          <h3 class="font-serif-brand text-xl font-semibold mb-1">Easy COD &amp; UPI</h3>
-          <p class="text-xs text-[#756B5E]">Pay via Cash on Delivery or UPI — zero hidden charges at checkout.</p>
+          <h3 class="font-serif-brand text-xl font-semibold mb-1">Cash on Delivery (COD)</h3>
+          <p class="text-xs text-[#756B5E]">Pay safely in cash at your doorstep when your jewelry arrives — zero advance payment.</p>
         </div>
       </div>
     </section>
@@ -292,7 +297,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <h2 class="font-serif-brand text-2xl font-semibold text-[#2A241E]">Google Sheets Live Sync</h2>
-              <a href="https://docs.google.com/spreadsheets/d/1PcG7H-P2qUOor8EcqDdGblmKK6hO9k09HO_x9Regi14/edit" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#9D7628] hover:underline flex items-center gap-1">
+              <a href="https://docs.google.com/spreadsheets/d/1R0HKbb11XBTmaz0-3ub6WOGkCM5Di0KWmEcJP_QNpoY/edit" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#9D7628] hover:underline flex items-center gap-1">
                 <span>Open Your Sheet</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
@@ -400,78 +405,213 @@
     </div>
   </div>
 
-  <!-- ==================== CHECKOUT MODAL ==================== -->
-  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#FAF7F0] w-full max-w-lg rounded-2xl shadow-2xl border border-[#E6DEC8] max-h-[90vh] overflow-y-auto">
-      <div class="px-6 py-4 border-b border-[#E6DEC8] bg-white flex items-center justify-between sticky top-0 z-10">
-        <h2 class="font-serif-brand text-2xl font-semibold">Complete Your Order</h2>
-        <button id="close-checkout-btn" type="button" class="p-1.5 rounded-full hover:bg-[#F3EDE0]">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- ==================== FLIPKART / MEESHO STYLE CHECKOUT VIEW ==================== -->
+  <main id="checkout-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 animate-fade">
+    <!-- Top Back + Stepper -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <button id="checkout-back-shop-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#756B5E] hover:text-[#2A241E] self-start">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Store</span>
+      </button>
+
+      <!-- 3-Step Progress Bar -->
+      <div class="flex items-center justify-center gap-2 sm:gap-4 bg-white border border-[#E6DEC8] rounded-full px-4 py-2 text-xs">
+        <div id="step-ind-1" class="flex items-center gap-1.5 font-semibold text-[#2A241E]">
+          <span class="w-5 h-5 rounded-full bg-[#2A241E] text-white text-[11px] flex items-center justify-center">1</span>
+          <span>Address</span>
+        </div>
+        <span class="text-[#C49A45]">—</span>
+        <div id="step-ind-2" class="flex items-center gap-1.5 text-[#756B5E]">
+          <span class="w-5 h-5 rounded-full bg-[#F3EDE0] text-[#756B5E] text-[11px] flex items-center justify-center">2</span>
+          <span>Order Summary</span>
+        </div>
+        <span class="text-[#C49A45]">—</span>
+        <div id="step-ind-3" class="flex items-center gap-1.5 text-[#756B5E]">
+          <span class="w-5 h-5 rounded-full bg-[#F3EDE0] text-[#756B5E] text-[11px] flex items-center justify-center">3</span>
+          <span>Payment</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: DELIVERY ADDRESS -->
+    <section id="checkout-step-1" class="max-w-2xl mx-auto bg-white border border-[#E6DEC8] rounded-2xl p-5 sm:p-6 shadow-xs">
+      <h2 class="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2A241E] mb-1">Delivery Address</h2>
+      <p class="text-xs text-[#756B5E] mb-4">Enter the address where you want your jewelry delivered.</p>
+
+      <!-- Saved Address Card (Flipkart / Meesho style) -->
+      <div id="saved-address-card" class="hidden mb-5 p-4 rounded-xl bg-[#FAF7F0] border border-[#C49A45]/60 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-[#9D7628]">Saved Address</span>
+            <p id="saved-addr-name" class="text-sm font-semibold text-[#2A241E]"></p>
+            <p id="saved-addr-text" class="text-xs text-[#756B5E] mt-0.5"></p>
+          </div>
+          <button id="clear-saved-addr-btn" type="button" class="text-[11px] text-[#756B5E] hover:text-red-600 underline">Remove</button>
+        </div>
+        <button id="use-saved-addr-btn" type="button" class="w-full gold-gradient text-white py-2.5 rounded-full text-xs font-semibold shadow-xs">
+          Deliver to This Address
         </button>
       </div>
 
-      <form id="checkout-form" class="p-6 space-y-4">
-        <div class="bg-[#F3EDE0] rounded-xl p-3.5 text-xs flex items-center justify-between">
-          <span class="text-[#756B5E]">Order Total (<span id="checkout-item-count">0</span> items)</span>
-          <span id="checkout-total-display" class="text-base font-bold text-[#2A241E]">₹0</span>
-        </div>
-
+      <form id="checkout-address-form" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-[#756B5E] mb-1">Full Name *</label>
-            <input id="co-name" type="text" required placeholder="e.g. Ananya Sharma" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+            <input id="co-name" type="text" required placeholder="e.g. Ananya Sharma" class="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#756B5E] mb-1">Phone / WhatsApp *</label>
-            <input id="co-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+            <label class="block text-xs font-medium text-[#756B5E] mb-1">10-Digit Mobile Number *</label>
+            <input id="co-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-[#756B5E] mb-1">House / Flat No., Building &amp; Street *</label>
-          <input id="co-address" type="text" required placeholder="e.g. Flat 302, Rose Residency, MG Road" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+          <input id="co-address" type="text" required placeholder="e.g. Flat 302, Rose Residency, MG Road" class="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-medium text-[#756B5E] mb-1">City *</label>
-            <input id="co-city" type="text" required placeholder="Mumbai" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#756B5E] mb-1">State *</label>
-            <input id="co-state" type="text" required placeholder="Maharashtra" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
-          </div>
-          <div class="col-span-2 sm:col-span-1">
             <label class="block text-xs font-medium text-[#756B5E] mb-1">PIN Code *</label>
-            <input id="co-pin" type="text" required pattern="[0-9]{6}" placeholder="400001" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+            <input id="co-pin" type="text" inputmode="numeric" maxlength="6" required pattern="[1-8][0-9]{5}" placeholder="e.g. 400001" class="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+            <p id="co-pin-status" class="text-[11px] mt-1 text-[#756B5E]">6-digit Indian PIN code</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#756B5E] mb-1">State / UT *</label>
+            <select id="co-state" required class="w-full px-3 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]">
+              <option value="">Select State</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#756B5E] mb-1">City / District *</label>
+            <select id="co-city" required class="w-full px-3 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]">
+              <option value="">Select City / District</option>
+            </select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-[#756B5E] mb-1.5">Payment Method *</label>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="flex items-center gap-2 p-3 bg-white border border-[#E6DEC8] rounded-xl cursor-pointer has-[:checked]:border-[#C49A45] has-[:checked]:bg-[#F3EDE0]/50">
-              <input type="radio" name="co-payment" value="Cash on Delivery (COD)" checked class="accent-[#C49A45]" />
-              <span class="text-xs font-medium">Cash on Delivery</span>
-            </label>
-            <label class="flex items-center gap-2 p-3 bg-white border border-[#E6DEC8] rounded-xl cursor-pointer has-[:checked]:border-[#C49A45] has-[:checked]:bg-[#F3EDE0]/50">
-              <input type="radio" name="co-payment" value="UPI (GPay / PhonePe)" class="accent-[#C49A45]" />
-              <span class="text-xs font-medium">UPI / GPay / PhonePe</span>
-            </label>
-          </div>
+          <label class="block text-xs font-medium text-[#756B5E] mb-1">Landmark / Order Note (Optional)</label>
+          <input id="co-note" type="text" placeholder="Near landmark or gift wrap note" class="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F0] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-[#756B5E] mb-1">Order Note (Optional)</label>
-          <input id="co-note" type="text" placeholder="Gift wrap request or delivery landmark" class="w-full px-3.5 py-2 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
-        </div>
+        <label class="flex items-center gap-2 text-xs text-[#756B5E] cursor-pointer">
+          <input id="co-save-addr" type="checkbox" checked class="accent-[#C49A45] rounded" />
+          <span>Save this address for faster checkout next time</span>
+        </label>
 
-        <button type="submit" class="w-full gold-gradient text-white py-3 rounded-full text-sm font-medium shadow-sm">
-          Place Order
+        <button type="submit" class="w-full gold-gradient text-white py-3 rounded-full text-sm font-semibold shadow-sm">
+          Save Address &amp; Continue
         </button>
       </form>
-    </div>
-  </div>
+    </section>
+
+    <!-- STEP 2: ORDER SUMMARY -->
+    <section id="checkout-step-2" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 space-y-4">
+        <!-- Address Preview Card -->
+        <div class="bg-white border border-[#E6DEC8] rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-3">
+          <div class="text-xs">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-[#9D7628]">Deliver To</span>
+            <p id="co-summary-name" class="text-sm font-semibold text-[#2A241E] mt-0.5"></p>
+            <p id="co-summary-addr" class="text-[#756B5E] mt-0.5"></p>
+          </div>
+          <button id="co-edit-addr-btn" type="button" class="px-3 py-1.5 rounded-full border border-[#E6DEC8] text-xs font-medium text-[#2A241E] hover:bg-[#F3EDE0] shrink-0">
+            Change
+          </button>
+        </div>
+
+        <!-- Items Card -->
+        <div class="bg-white border border-[#E6DEC8] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-serif-brand text-xl font-semibold text-[#2A241E]">Order Items</h3>
+          <div id="co-summary-items" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Details -->
+      <div class="lg:col-span-4">
+        <div class="bg-white border border-[#E6DEC8] rounded-2xl p-5 space-y-3 sticky top-20">
+          <h3 class="font-serif-brand text-xl font-semibold text-[#2A241E] border-b border-[#E6DEC8] pb-2">Price Details</h3>
+          <div class="flex justify-between text-xs text-[#756B5E]">
+            <span>Items (<span id="co-sum-count">0</span>)</span>
+            <span id="co-sum-subtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-xs text-[#756B5E]">
+            <span>Delivery Charges</span>
+            <span id="co-sum-shipping">₹0</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#2A241E] pt-2 border-t border-[#E6DEC8]">
+            <span>Order Total</span>
+            <span id="co-sum-total">₹0</span>
+          </div>
+          <button id="co-to-payment-btn" type="button" class="w-full gold-gradient text-white py-3 rounded-full text-sm font-semibold shadow-sm mt-2">
+            Continue to Payment
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: PAYMENT PAGE (COD ONLY) -->
+    <section id="checkout-step-3" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white border border-[#E6DEC8] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2A241E]">Payment Method</h2>
+              <p class="text-xs text-[#756B5E] mt-0.5">Select how you would like to pay for your order.</p>
+            </div>
+            <button id="co-back-summary-btn" type="button" class="text-xs font-medium text-[#9D7628] hover:underline">
+              ← Back to Summary
+            </button>
+          </div>
+
+          <!-- COD Option (Active & Selected) -->
+          <label class="flex items-start gap-3 p-4 rounded-xl border-2 border-[#C49A45] bg-[#FAF7F0] cursor-pointer">
+            <input type="radio" name="co-payment" value="Cash on Delivery (COD)" checked class="mt-1 accent-[#C49A45]" />
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-semibold text-[#2A241E]">Cash on Delivery (COD)</span>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Available</span>
+              </div>
+              <p class="text-xs text-[#756B5E] mt-1">Pay in cash when your jewelry is delivered to your doorstep. Zero advance payment required.</p>
+            </div>
+          </label>
+
+          <!-- Online Payment Disabled Notice (Flipkart / Meesho style) -->
+          <div class="flex items-start gap-3 p-4 rounded-xl border border-[#E6DEC8] bg-gray-50 opacity-60 cursor-not-allowed">
+            <input type="radio" disabled class="mt-1" />
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-medium text-[#756B5E]">UPI / Cards / NetBanking</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Unavailable</span>
+              </div>
+              <p class="text-xs text-[#756B5E] mt-1">Online prepaid payments are currently disabled. Only Cash on Delivery (COD) is accepted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Confirm Box -->
+      <div class="lg:col-span-4">
+        <div class="bg-white border border-[#E6DEC8] rounded-2xl p-5 space-y-3 sticky top-20">
+          <h3 class="font-serif-brand text-xl font-semibold text-[#2A241E] border-b border-[#E6DEC8] pb-2">Pay on Delivery</h3>
+          <div class="flex justify-between text-xs text-[#756B5E]">
+            <span>Payment Mode</span>
+            <span class="font-semibold text-[#2A241E]">Cash on Delivery</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#2A241E] pt-2 border-t border-[#E6DEC8]">
+            <span>Total Payable</span>
+            <span id="co-pay-total">₹0</span>
+          </div>
+          <button id="co-confirm-order-btn" type="button" class="w-full gold-gradient text-white py-3 rounded-full text-sm font-semibold shadow-sm mt-2">
+            Confirm Order
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ==================== ORDER SUCCESS MODAL ==================== -->
   <div id="order-success-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -603,6 +743,30 @@
     </div>
   </div>
 
+  <!-- ==================== TRACK ORDER MODAL ==================== -->
+  <div id="track-order-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FAF7F0] w-full max-w-md rounded-2xl shadow-2xl border border-[#E6DEC8] overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-[#E6DEC8] bg-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="package-search" class="w-5 h-5 text-[#C49A45]"></i>
+          <h2 class="font-serif-brand text-2xl font-semibold">Track Your Order</h2>
+        </div>
+        <button id="close-track-btn" type="button" class="p-1.5 rounded-full hover:bg-[#F3EDE0]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <form id="track-order-form" class="flex gap-2">
+          <input id="track-query-input" type="text" required placeholder="Order ID (e.g. LG-1044) or Phone" class="flex-1 px-3.5 py-2.5 text-sm bg-white border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#C49A45]" />
+          <button type="submit" class="gold-gradient text-white px-4 py-2.5 rounded-xl text-xs font-semibold">Track</button>
+        </form>
+        <div id="track-result-box" class="space-y-3 text-xs">
+          <p class="text-[#756B5E] text-center py-4">Enter your Order ID or 10-digit mobile number to check live delivery status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== OWNER PIN MODAL ==================== -->
   <div id="owner-pin-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FAF7F0] w-full max-w-xs rounded-2xl shadow-2xl border border-[#E6DEC8] p-6 space-y-4 text-center">
@@ -635,7 +799,46 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'lunaglow_store_v3';
+    const STORAGE_KEY = 'lunaglow_store_v5';
+
+    const INDIA_LOCATIONS = {
+      "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati", "Rajahmundry", "Kakinada", "Anantapur", "Kadapa"],
+      "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Tawang", "Pasighat", "Ziro"],
+      "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat", "Nagaon", "Tinsukia", "Tezpur"],
+      "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Purnia", "Darbhanga", "Arrah", "Begusarai"],
+      "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg", "Rajnandgaon", "Jagdalpur"],
+      "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda"],
+      "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Junagadh", "Gandhinagar", "Anand"],
+      "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar", "Rohtak", "Sonipat", "Panchkula"],
+      "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Solan", "Kullu", "Manali", "Hamirpur"],
+      "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Deoghar", "Hazaribagh"],
+      "Karnataka": ["Bengaluru", "Mysuru", "Hubballi-Dharwad", "Mangaluru", "Belagavi", "Kalaburagi", "Shivamogga", "Udupi"],
+      "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Kollam", "Kannur", "Alappuzha", "Palakkad", "Kottayam"],
+      "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Rewa", "Satna"],
+      "Maharashtra": ["Mumbai", "Mumbai Suburban", "Thane", "Navi Mumbai", "Pune", "Nagpur", "Nashik", "Chhatrapati Sambhajinagar", "Solapur", "Kolhapur", "Amravati"],
+      "Manipur": ["Imphal", "Thoubal", "Bishnupur", "Churachandpur"],
+      "Meghalaya": ["Shillong", "Tura", "Jowai"],
+      "Mizoram": ["Aizawl", "Lunglei", "Champhai"],
+      "Nagaland": ["Kohima", "Dimapur", "Mokokchung"],
+      "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri", "Balasore"],
+      "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda", "Mohali", "Pathankot"],
+      "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Bikaner", "Ajmer", "Alwar", "Bhilwara"],
+      "Sikkim": ["Gangtok", "Namchi", "Gyalshing"],
+      "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Erode", "Vellore", "Thoothukudi"],
+      "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam", "Secunderabad"],
+      "Tripura": ["Agartala", "Udaipur", "Dharmanagar"],
+      "Uttar Pradesh": ["Lucknow", "Noida", "Ghaziabad", "Kanpur", "Agra", "Varanasi", "Prayagraj", "Meerut", "Bareilly", "Aligarh", "Gorakhpur"],
+      "Uttarakhand": ["Dehradun", "Haridwar", "Roorkee", "Haldwani", "Nainital", "Rishikesh"],
+      "West Bengal": ["Kolkata", "Howrah", "Siliguri", "Durgapur", "Asansol", "Darjeeling", "Kharagpur"],
+      "Andaman and Nicobar Islands": ["Port Blair"],
+      "Chandigarh": ["Chandigarh"],
+      "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Silvassa"],
+      "Delhi": ["New Delhi", "Central Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi"],
+      "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla", "Udhampur"],
+      "Ladakh": ["Leh", "Kargil"],
+      "Lakshadweep": ["Kavaratti"],
+      "Puducherry": ["Puducherry", "Karaikal", "Mahe", "Yanam"]
+    };
 
     const DEFAULT_DATA = {
       settings: {
@@ -643,8 +846,8 @@
         igHandle: '@lunaglow._store',
         freeShipThreshold: 499,
         shipFee: 49,
-        announcement: 'Free Shipping across India on orders above ₹499 ✨ | COD & UPI Available',
-        sheetSyncUrl: 'https://script.google.com/macros/s/AKfycbyQiMlo0UAjJQBIWOkFoPT_ZCR_S276ZSO04Z_uYemNa-2gUfcqCPyK7R_j36sLOm8q/exec'
+        announcement: 'Free Shipping across India on orders above ₹499 ✨ | Cash on Delivery Available',
+        sheetSyncUrl: 'https://script.google.com/macros/s/AKfycbz-ltU9yl6oJjV6Klp34HlxYkrmCeGOP8iezARO5tD0ghlkLBVEy3PBS7ERqsOjR3W-/exec'
       },
       products: [
         {
@@ -863,15 +1066,23 @@
       state.mode = mode;
       const shopView = document.getElementById('storefront-view');
       const adminView = document.getElementById('admin-view');
+      const checkoutView = document.getElementById('checkout-view');
       const shopBtn = document.getElementById('mode-shop-btn');
       const adminBtn = document.getElementById('mode-admin-btn');
 
+      checkoutView.classList.add('hidden');
       if (mode === 'shop') {
         shopView.classList.remove('hidden');
         adminView.classList.add('hidden');
         shopBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-[#2A241E] text-[#FAF7F0] shadow-sm';
         adminBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium transition-all text-[#756B5E] hover:text-[#2A241E] flex items-center gap-1.5';
         renderStorefront();
+      } else if (mode === 'checkout') {
+        shopView.classList.add('hidden');
+        adminView.classList.add('hidden');
+        checkoutView.classList.remove('hidden');
+        renderSavedAddressCard();
+        setCheckoutStep(1);
       } else {
         shopView.classList.add('hidden');
         adminView.classList.remove('hidden');
@@ -880,6 +1091,83 @@
         renderAdmin();
       }
       lucide.createIcons();
+    }
+
+    function setCheckoutStep(step) {
+      document.getElementById('checkout-step-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('checkout-step-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('checkout-step-3').classList.toggle('hidden', step !== 3);
+
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById('step-ind-' + n);
+        const dot = el.querySelector('span:first-child');
+        if (n === step) {
+          el.className = 'flex items-center gap-1.5 font-semibold text-[#2A241E]';
+          dot.className = 'w-5 h-5 rounded-full bg-[#2A241E] text-white text-[11px] flex items-center justify-center';
+        } else if (n < step) {
+          el.className = 'flex items-center gap-1.5 font-medium text-emerald-700';
+          dot.className = 'w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] flex items-center justify-center';
+        } else {
+          el.className = 'flex items-center gap-1.5 text-[#756B5E]';
+          dot.className = 'w-5 h-5 rounded-full bg-[#F3EDE0] text-[#756B5E] text-[11px] flex items-center justify-center';
+        }
+      });
+
+      if (step === 2) renderCheckoutSummary();
+      if (step === 3) {
+        const { total } = getCartTotals();
+        document.getElementById('co-pay-total').textContent = `₹${total}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderCheckoutSummary() {
+      const name = document.getElementById('co-name').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const addr = document.getElementById('co-address').value.trim();
+      const city = document.getElementById('co-city').value.trim();
+      const st = document.getElementById('co-state').value.trim();
+      const pin = document.getElementById('co-pin').value.trim();
+      document.getElementById('co-summary-name').textContent = `${name} • ${phone}`;
+      document.getElementById('co-summary-addr').textContent = `${addr}, ${city}, ${st} - ${pin}`;
+
+      const { subtotal, shipping, total, count } = getCartTotals();
+      document.getElementById('co-sum-count').textContent = count;
+      document.getElementById('co-sum-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('co-sum-shipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : `₹${shipping}`;
+      document.getElementById('co-sum-total').textContent = `₹${total}`;
+
+      const itemsEl = document.getElementById('co-summary-items');
+      itemsEl.innerHTML = state.cart.map(c => {
+        const p = state.data.products.find(x => x.id === c.id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3 pb-3 border-b border-[#E6DEC8]/60 last:border-b-0 last:pb-0">
+            <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover bg-[#F3EDE0]" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif-brand text-base font-semibold text-[#2A241E] truncate">${p.name}</h4>
+              <p class="text-xs text-emerald-700">Delivery in 5–7 days</p>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" data-id="${p.id}" data-delta="-1" class="co-qty-btn w-6 h-6 rounded-full border border-[#E6DEC8] text-xs flex items-center justify-center hover:bg-[#F3EDE0]">-</button>
+                <span class="text-xs font-semibold w-4 text-center">${c.qty}</span>
+                <button type="button" data-id="${p.id}" data-delta="1" class="co-qty-btn w-6 h-6 rounded-full border border-[#E6DEC8] text-xs flex items-center justify-center hover:bg-[#F3EDE0]">+</button>
+              </div>
+            </div>
+            <span class="text-sm font-bold text-[#2A241E]">₹${p.price * c.qty}</span>
+          </div>
+        `;
+      }).join('');
+      itemsEl.querySelectorAll('.co-qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateCartQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+          if (!state.cart.length) {
+            switchMode('shop');
+          } else {
+            renderCheckoutSummary();
+          }
+        });
+      });
     }
 
     // ==================== STOREFRONT RENDER ====================
@@ -1108,7 +1396,7 @@
     }
 
     function handleCheckoutSubmit(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
       if (!state.cart.length) return;
 
       const { shipping, total } = getCartTotals();
@@ -1132,7 +1420,7 @@
 
       const now = new Date();
       const orderId = 'LG-' + (1042 + state.data.orders.length);
-      const payment = document.querySelector('input[name="co-payment"]:checked').value;
+      const payment = 'Cash on Delivery (COD)';
       const newOrder = {
         id: orderId,
         date: now.toISOString().slice(0, 16).replace('T', ' '),
@@ -1157,8 +1445,8 @@
       renderCart();
       renderStorefront();
 
-      document.getElementById('checkout-modal').classList.add('hidden');
-      document.getElementById('checkout-form').reset();
+      document.getElementById('checkout-address-form').reset();
+      switchMode('shop');
 
       // Show Success Modal
       document.getElementById('success-order-id').textContent = `#${orderId}`;
@@ -1497,6 +1785,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       applySettingsUI();
+      initLocationDropdowns();
       renderStorefront();
       renderCart();
 
@@ -1566,18 +1855,43 @@
         }
       });
 
-      // Checkout
+      // Checkout (3-Step Flipkart / Meesho Flow)
       document.getElementById('proceed-checkout-btn').addEventListener('click', () => {
-        const { total, count } = getCartTotals();
-        document.getElementById('checkout-item-count').textContent = count;
-        document.getElementById('checkout-total-display').textContent = `₹${total}`;
         document.getElementById('cart-drawer-backdrop').classList.add('hidden');
-        document.getElementById('checkout-modal').classList.remove('hidden');
+        switchMode('checkout');
       });
-      document.getElementById('close-checkout-btn').addEventListener('click', () => {
-        document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-back-shop-btn').addEventListener('click', () => switchMode('shop'));
+      document.getElementById('checkout-address-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (document.getElementById('co-save-addr').checked) {
+          saveCustomerAddress();
+        }
+        setCheckoutStep(2);
       });
-      document.getElementById('checkout-form').addEventListener('submit', handleCheckoutSubmit);
+      document.getElementById('use-saved-addr-btn').addEventListener('click', () => {
+        if (applySavedAddressToForm()) setCheckoutStep(2);
+      });
+      document.getElementById('clear-saved-addr-btn').addEventListener('click', () => {
+        try { localStorage.removeItem('lunaglow_saved_address_v1'); } catch (e) {}
+        renderSavedAddressCard();
+        showToast('Saved address removed');
+      });
+
+      // Track Order Modal
+      document.getElementById('open-track-btn').addEventListener('click', () => {
+        document.getElementById('track-order-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-track-btn').addEventListener('click', () => {
+        document.getElementById('track-order-modal').classList.add('hidden');
+      });
+      document.getElementById('track-order-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        await handleTrackOrder(document.getElementById('track-query-input').value.trim());
+      });
+      document.getElementById('co-edit-addr-btn').addEventListener('click', () => setCheckoutStep(1));
+      document.getElementById('co-to-payment-btn').addEventListener('click', () => setCheckoutStep(3));
+      document.getElementById('co-back-summary-btn').addEventListener('click', () => setCheckoutStep(2));
+      document.getElementById('co-confirm-order-btn').addEventListener('click', () => handleCheckoutSubmit());
       document.getElementById('close-success-btn').addEventListener('click', () => {
         document.getElementById('order-success-modal').classList.add('hidden');
       });
@@ -1752,8 +2066,22 @@
           '  }',
           '  return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);',
           '}',
-          'function doGet() {',
+          'function doGet(e) {',
           '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+          '  if (e && e.parameter && e.parameter.action === "track") {',
+          '    var q = (e.parameter.q || "").toLowerCase().trim();',
+          '    var oRows = ss.getSheetByName("Orders").getDataRange().getValues();',
+          '    var matches = [];',
+          '    for (var j = 1; j < oRows.length; j++) {',
+          '      var oid = String(oRows[j][0] || "").toLowerCase();',
+          '      var ph = String(oRows[j][3] || "").toLowerCase();',
+          '      if (!oid || oid === "total") continue;',
+          '      if (oid === q || ph === q) {',
+          '        matches.push({ id: oRows[j][0], date: oRows[j][1], customerName: oRows[j][2], itemsText: oRows[j][9], total: oRows[j][11], status: oRows[j][14], tracking: oRows[j][16] || "" });',
+          '      }',
+          '    }',
+          '    return ContentService.createTextOutput(JSON.stringify({orders: matches})).setMimeType(ContentService.MimeType.JSON);',
+          '  }',
           '  var rows = ss.getSheetByName("Products").getDataRange().getValues();',
           '  var list = [];',
           '  for (var i = 1; i < rows.length; i++) {',
@@ -1796,6 +2124,209 @@
 
       lucide.createIcons();
     });
+
+    function initLocationDropdowns() {
+      const stateSel = document.getElementById('co-state');
+      const citySel = document.getElementById('co-city');
+      const pinInput = document.getElementById('co-pin');
+      const pinStatus = document.getElementById('co-pin-status');
+
+      stateSel.innerHTML = '<option value="">Select State / UT</option>' +
+        Object.keys(INDIA_LOCATIONS).sort().map(st => `<option value="${st}">${st}</option>`).join('');
+
+      stateSel.addEventListener('change', () => populateCitiesForState(stateSel.value));
+
+      pinInput.addEventListener('input', async () => {
+        const val = pinInput.value.replace(/\D/g, '').slice(0, 6);
+        pinInput.value = val;
+        if (val.length < 6) {
+          pinStatus.textContent = '6-digit Indian PIN code';
+          pinStatus.className = 'text-[11px] mt-1 text-[#756B5E]';
+          pinInput.setCustomValidity('');
+          return;
+        }
+        if (!/^[1-8][0-9]{5}$/.test(val)) {
+          pinStatus.textContent = 'Invalid PIN code (must start with 1–8)';
+          pinStatus.className = 'text-[11px] mt-1 text-red-600 font-medium';
+          pinInput.setCustomValidity('Invalid Indian PIN code');
+          return;
+        }
+        pinInput.setCustomValidity('');
+        pinStatus.textContent = 'Checking PIN code...';
+        pinStatus.className = 'text-[11px] mt-1 text-[#9D7628]';
+        try {
+          const res = await fetch('https://api.postalpincode.in/pincode/' + val);
+          const json = await res.json();
+          if (Array.isArray(json) && json[0] && json[0].Status === 'Success' && json[0].PostOffice && json[0].PostOffice.length) {
+            const po = json[0].PostOffice[0];
+            const matchedState = Object.keys(INDIA_LOCATIONS).find(k => k.toLowerCase() === po.State.toLowerCase()) || po.State;
+            if (!Array.from(stateSel.options).some(o => o.value === matchedState)) {
+              const opt = document.createElement('option');
+              opt.value = matchedState;
+              opt.textContent = matchedState;
+              stateSel.appendChild(opt);
+            }
+            stateSel.value = matchedState;
+            populateCitiesForState(matchedState, po.District);
+            pinStatus.textContent = '✓ ' + po.District + ', ' + matchedState;
+            pinStatus.className = 'text-[11px] mt-1 text-emerald-700 font-medium';
+          } else {
+            pinStatus.textContent = 'PIN code not found — please check';
+            pinStatus.className = 'text-[11px] mt-1 text-red-600 font-medium';
+            pinInput.setCustomValidity('PIN code not found');
+          }
+        } catch (err) {
+          pinStatus.textContent = 'Select State & City manually';
+          pinStatus.className = 'text-[11px] mt-1 text-[#756B5E]';
+          pinInput.setCustomValidity('');
+        }
+      });
+    }
+
+    function populateCitiesForState(stateName, preselectCity = '') {
+      const citySel = document.getElementById('co-city');
+      const list = (INDIA_LOCATIONS[stateName] || []).slice();
+      if (preselectCity && !list.some(c => c.toLowerCase() === preselectCity.toLowerCase())) {
+        list.unshift(preselectCity);
+      }
+      citySel.innerHTML = '<option value="">Select City / District</option>' +
+        list.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (preselectCity) {
+        const match = list.find(c => c.toLowerCase() === preselectCity.toLowerCase());
+        if (match) citySel.value = match;
+      }
+    }
+
+    function saveCustomerAddress() {
+      const addr = {
+        name: document.getElementById('co-name').value.trim(),
+        phone: document.getElementById('co-phone').value.trim(),
+        address: document.getElementById('co-address').value.trim(),
+        pin: document.getElementById('co-pin').value.trim(),
+        city: document.getElementById('co-city').value.trim(),
+        state: document.getElementById('co-state').value.trim(),
+        note: document.getElementById('co-note').value.trim()
+      };
+      try { localStorage.setItem('lunaglow_saved_address_v1', JSON.stringify(addr)); } catch (e) {}
+    }
+
+    function getSavedAddress() {
+      try {
+        const raw = localStorage.getItem('lunaglow_saved_address_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function renderSavedAddressCard() {
+      const addr = getSavedAddress();
+      const card = document.getElementById('saved-address-card');
+      if (!addr || !addr.name || !addr.address) {
+        card.classList.add('hidden');
+        return;
+      }
+      document.getElementById('saved-addr-name').textContent = `${addr.name} • ${addr.phone}`;
+      document.getElementById('saved-addr-text').textContent = `${addr.address}, ${addr.city}, ${addr.state} - ${addr.pin}`;
+      card.classList.remove('hidden');
+    }
+
+    function applySavedAddressToForm() {
+      const addr = getSavedAddress();
+      if (!addr) return false;
+      document.getElementById('co-name').value = addr.name || '';
+      document.getElementById('co-phone').value = addr.phone || '';
+      document.getElementById('co-address').value = addr.address || '';
+      document.getElementById('co-pin').value = addr.pin || '';
+      const stateSel = document.getElementById('co-state');
+      if (addr.state) {
+        if (!Array.from(stateSel.options).some(o => o.value === addr.state)) {
+          const opt = document.createElement('option');
+          opt.value = addr.state;
+          opt.textContent = addr.state;
+          stateSel.appendChild(opt);
+        }
+        stateSel.value = addr.state;
+        populateCitiesForState(addr.state, addr.city);
+      }
+      document.getElementById('co-note').value = addr.note || '';
+      return true;
+    }
+
+    async function handleTrackOrder(query) {
+      const box = document.getElementById('track-result-box');
+      const q = query.replace(/^#/, '').toLowerCase().trim();
+      if (!q) return;
+      box.innerHTML = '<p class="text-center text-[#9D7628] py-4">Checking order status...</p>';
+
+      let matches = [];
+      const url = (state.data.settings.sheetSyncUrl || '').trim();
+      if (url) {
+        try {
+          const res = await fetch(url + '?action=track&q=' + encodeURIComponent(q));
+          const json = await res.json();
+          if (Array.isArray(json.orders)) matches = json.orders;
+        } catch (e) {}
+      }
+
+      if (!matches.length) {
+        matches = state.data.orders.filter(o =>
+          o.id.toLowerCase() === q || o.phone.toLowerCase() === q
+        ).map(o => ({
+          id: o.id,
+          date: o.date,
+          customerName: o.customerName,
+          itemsText: o.items.map(i => `${i.name} × ${i.qty}`).join(', '),
+          total: o.total,
+          status: o.status,
+          tracking: o.tracking || ''
+        }));
+      }
+
+      if (!matches.length) {
+        box.innerHTML = '<div class="bg-white border border-[#E6DEC8] rounded-xl p-4 text-center text-[#756B5E]">No order found for <strong>' + query + '</strong>. Please check your Order ID (e.g. LG-1044) or 10-digit phone number.</div>';
+        return;
+      }
+
+      const stepMap = {
+        'Pending Meesho Order': 1,
+        'Ordered on Meesho': 2,
+        'Shipped': 3,
+        'Delivered': 4
+      };
+
+      box.innerHTML = matches.map(o => {
+        const sIdx = stepMap[o.status] || 1;
+        const cancelled = o.status === 'Cancelled';
+        const labels = ['Order Placed', 'Confirmed', 'Shipped', 'Delivered'];
+        const trk = (o.tracking || '').trim();
+        const trkHtml = trk
+          ? (trk.startsWith('http')
+              ? `<a href="${trk}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#9D7628] font-semibold underline mt-2">Track Courier Link ↗</a>`
+              : `<p class="text-xs text-[#2A241E] mt-2"><strong>Tracking ID:</strong> ${trk}</p>`)
+          : '<p class="text-[11px] text-[#756B5E] mt-2">Tracking link will appear here once dispatched.</p>';
+
+        return `
+          <div class="bg-white border border-[#E6DEC8] rounded-xl p-4 space-y-3">
+            <div class="flex justify-between items-center border-b border-[#E6DEC8] pb-2">
+              <span class="font-serif-brand text-lg font-bold text-[#2A241E]">#${o.id}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${cancelled ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-700'}">${cancelled ? 'Cancelled' : labels[sIdx - 1]}</span>
+            </div>
+            <p class="text-xs text-[#756B5E]">${o.itemsText}</p>
+            <p class="text-xs font-semibold text-[#2A241E]">Total: ₹${o.total} (Cash on Delivery)</p>
+            ${cancelled ? '' : `
+              <div class="grid grid-cols-4 gap-1 pt-1">
+                ${labels.map((lbl, idx) => `
+                  <div class="text-center">
+                    <div class="h-1.5 rounded-full mb-1 ${idx + 1 <= sIdx ? 'bg-[#C49A45]' : 'bg-[#EAE1CE]'}"></div>
+                    <span class="text-[10px] ${idx + 1 <= sIdx ? 'text-[#2A241E] font-semibold' : 'text-[#756B5E]'}">${lbl}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+            ${trkHtml}
+          </div>
+        `;
+      }).join('');
+    }
 
     function syncOrderToSheet(order) {
       const url = (state.data.settings.sheetSyncUrl || '').trim();
